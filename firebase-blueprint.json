@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and privacy preferences owned exclusively by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User's display name shown in Circles." },
+        "email": { "type": "string", "description": "Optional account email." },
+        "phone": { "type": "string", "description": "Optional verified or contact phone number." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL or local photo URI." },
+        "sharingEnabled": { "type": "boolean", "description": "Explicit user consent for live location sharing." },
+        "drivingDetectionEnabled": { "type": "boolean", "description": "Explicit user consent for driving trip recording." },
+        "crashDetectionEnabled": { "type": "boolean", "description": "Explicit opt-in for experimental motion-based crash alert prompt." },
+        "shareBatteryAndNetwork": { "type": "boolean", "description": "Explicit opt-in to share battery percentage and connectivity status." },
+        "historyRetentionHours": { "type": "integer", "description": "Hours to retain location/trip history before expiration." },
+        "activeCircleId": { "type": "string", "description": "Currently selected Circle ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "sharingEnabled", "drivingDetectionEnabled", "crashDetectionEnabled", "shareBatteryAndNetwork", "historyRetentionHours", "createdAt", "updatedAt"]
+    },
+    "EmergencyContact": {
+      "title": "EmergencyContact",
+      "description": "Trusted emergency contact stored privately under the owner's user document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "relationship": { "type": "string" },
+        "notifyOnSos": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "relationship", "notifyOnSos", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Personal safety check-in reminders and local alert records owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "circleId": { "type": "string" },
+        "type": { "type": "string", "enum": ["ARRIVAL", "DEPARTURE", "SOS", "CHECK_IN", "INVITE", "SYSTEM"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "readFlag", "createdAt", "updatedAt"]
+    },
+    "Circle": {
+      "title": "Circle",
+      "description": "Private family or trusted safety group.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "lastJoinCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "inviteCode", "memberUids", "createdAt", "updatedAt"]
+    },
+    "CircleInvite": {
+      "title": "CircleInvite",
+      "description": "Invite code lookup record keyed by inviteCode.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "circleName": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "circleName", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CircleMember": {
+      "title": "CircleMember",
+      "description": "Member status, live telemetry, and per-Circle sharing permissions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "circleId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "MEMBER"] },
+        "sharingPaused": { "type": "boolean" },
+        "locationPermissionMode": { "type": "string", "enum": ["LIVE", "APPROXIMATE", "PAUSED"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "speedMps": { "type": "number" },
+        "bearingDeg": { "type": "number" },
+        "batteryPercent": { "type": "integer" },
+        "networkType": { "type": "string", "enum": ["WIFI", "CELLULAR", "OFFLINE", "HIDDEN"] },
+        "placeLabel": { "type": "string" },
+        "drivingStatus": { "type": "string", "enum": ["STATIONARY", "WALKING", "DRIVING", "PAUSED"] },
+        "sosActive": { "type": "boolean" },
+        "tempShareExpiresAtMs": { "type": "integer" },
+        "lastLocationUpdatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "circleId", "memberUids", "displayName", "role", "sharingPaused", "locationPermissionMode", "latitude", "longitude", "accuracyMeters", "speedMps", "bearingDeg", "batteryPercent", "networkType", "drivingStatus", "sosActive", "tempShareExpiresAtMs", "lastLocationUpdatedAt", "createdAt", "updatedAt"]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "Geofenced saved place with opt-in arrival/departure notification preferences.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["HOME", "SCHOOL", "WORK", "GYM", "CUSTOM"] },
+        "address": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "radiusMeters": { "type": "integer" },
+        "notifyArrival": { "type": "boolean" },
+        "notifyDeparture": { "type": "boolean" },
+        "alertRecipientUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "createdBy", "memberUids", "name", "category", "latitude", "longitude", "radiusMeters", "notifyArrival", "notifyDeparture", "alertRecipientUids", "createdAt", "updatedAt"]
+    },
+    "TripRecord": {
+      "title": "TripRecord",
+      "description": "Driving trip summary and encoded route coordinates.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "userId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED"] },
+        "startLabel": { "type": "string" },
+        "endLabel": { "type": "string" },
+        "startLat": { "type": "number" },
+        "startLng": { "type": "number" },
+        "endLat": { "type": "number" },
+        "endLng": { "type": "number" },
+        "routePointsEncoded": { "type": "string" },
+        "distanceMeters": { "type": "number" },
+        "durationSeconds": { "type": "integer" },
+        "avgSpeedKmh": { "type": "number" },
+        "maxSpeedKmh": { "type": "number" },
+        "etaMinutes": { "type": "integer" },
+        "safetyNote": { "type": "string" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "userId", "driverName", "memberUids", "status", "startLabel", "endLabel", "startLat", "startLng", "endLat", "endLng", "routePointsEncoded", "distanceMeters", "durationSeconds", "avgSpeedKmh", "maxSpeedKmh", "etaMinutes", "startedAt", "createdAt", "updatedAt"]
+    },
+    "CircleMessage": {
+      "title": "CircleMessage",
+      "description": "Real-time Circle chat message with optional location pin.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhotoUrl": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "LOCATION_PIN", "CHECK_IN", "SOS"] },
+        "sharedLat": { "type": "number" },
+        "sharedLng": { "type": "number" },
+        "sharedPlaceName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "senderId", "senderName", "memberUids", "text", "messageType", "createdAt", "updatedAt"]
+    },
+    "CircleAlert": {
+      "title": "CircleAlert",
+      "description": "Shared Circle notifications for SOS, arrivals, departures, and check-ins.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "alertType": { "type": "string", "enum": ["ARRIVAL", "DEPARTURE", "SOS", "CHECK_IN", "CRASH_POSSIBLE"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "actorId", "actorName", "memberUids", "alertType", "title", "message", "latitude", "longitude", "resolved", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and privacy settings."
+    },
+    "/users/{userId}/emergency_contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/EmergencyContact" },
+      "description": "Owner-only emergency contacts."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Owner-only personal notifications and check-in reminders."
+    },
+    "/circles/{circleId}": {
+      "schema": { "$ref": "#/entities/Circle" },
+      "description": "Private Circles accessed only by listed members."
+    },
+    "/circle_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/CircleInvite" },
+      "description": "Invite code lookup keyed by inviteCode."
+    },
+    "/circles/{circleId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/CircleMember" },
+      "description": "Live member locations, telemetry, and per-Circle sharing modes."
+    },
+    "/circles/{circleId}/places/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "Saved places and arrival/departure alert settings."
+    },
+    "/circles/{circleId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/TripRecord" },
+      "description": "Driving activity and journey history for Circle members."
+    },
+    "/circles/{circleId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CircleMessage" },
+      "description": "Real-time Circle chat messages and shared location pins."
+    },
+    "/circles/{circleId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/CircleAlert" },
+      "description": "Circle alerts for SOS, place arrivals/departures, and safety check-ins."
+    }
+  }
+}

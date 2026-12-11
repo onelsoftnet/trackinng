@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">KinCircle</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_places">Places</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="welcome_title">Stay close, share safely</string>
+    <string name="welcome_subtitle">Private Circles for real-time family locations, arrival alerts, trip insights, and instant SOS—only with your explicit consent.</string>
+    <string name="location_channel_name">Live Location Sharing</string>
+    <string name="location_channel_desc">Shown while KinCircle is actively sharing your live GPS location with your Circle.</string>
+    <string name="alerts_channel_name">Circle Safety Alerts</string>
+    <string name="alerts_channel_desc">Arrival, departure, safety check-in, and emergency SOS notifications.</string>
+    <string name="crash_detection_disclaimer">Experimental sensor cue only: uses device accelerometer spikes to prompt a check-in. It cannot reliably detect all collisions and is not a replacement for emergency services (911).</string>
+</resources>
